@@ -71,7 +71,9 @@
               <a href="#streaming">Kafka and AWS S3</a>
               <a href="#orchestration">Airflow and Snowflake</a>
               <a href="#dbt">dbt models and tests</a>
-              <a href="#screenshots">Project screenshots</a>
+              <a href="#dbt-docs">dbt documentation</a>
+              <a href="#dbt-cloud">dbt Cloud orchestration</a>
+              <a href="#screenshots">Power BI stock movements</a>
             </nav>
           </div>
         </section>
@@ -208,7 +210,7 @@
                 </p>
                 <a
                   class="project-detail-text-link"
-                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/gold/dim_full_company_profile.sql"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/gold/dim_full_company_profile.sql"
                   target="_blank"
                   rel="noopener noreferrer"
                 >Open dim_full_company_profile.sql</a>
@@ -250,7 +252,7 @@ LEFT JOIN gold_company_financials AS financials
                   <h3>Publish a quote</h3>
                   <a
                     class="project-detail-text-link"
-                    href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/producers/finhub_stock_quotes_producer.py"
+                    href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/producers/finhub_stock_quotes_producer.py"
                     target="_blank"
                     rel="noopener noreferrer"
                   >Producer source</a>
@@ -274,7 +276,7 @@ if stock_quote:
                   <h3>Subscribe and poll</h3>
                   <a
                     class="project-detail-text-link"
-                    href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/consumers/finhub_stock_quotes_consumer.py"
+                    href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/consumers/finhub_stock_quotes_consumer.py"
                     target="_blank"
                     rel="noopener noreferrer"
                   >Consumer source</a>
@@ -312,7 +314,7 @@ if message is not None and not message.error():
               </p>
               <a
                 class="project-detail-text-link"
-                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/docker-compose.yaml"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/docker-compose.yaml"
                 target="_blank"
                 rel="noopener noreferrer"
               >See the S3 bucket configuration</a>
@@ -373,7 +375,7 @@ ON_ERROR = 'CONTINUE';</code></pre>
             </p>
             <a
               class="project-detail-text-link"
-              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dags/stock_quotes.py"
+              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dags/stock_quotes.py"
               target="_blank"
               rel="noopener noreferrer"
             >Read the Airflow DAG</a>
@@ -403,7 +405,7 @@ ON_ERROR = 'CONTINUE';</code></pre>
                 </p>
                 <a
                   class="project-detail-text-link"
-                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
                   target="_blank"
                   rel="noopener noreferrer"
                 >Source freshness configuration</a>
@@ -425,7 +427,7 @@ ON_ERROR = 'CONTINUE';</code></pre>
                 </p>
                 <a
                   class="project-detail-text-link"
-                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/bronze/bronze_stock_data.sql"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/bronze/bronze_stock_data.sql"
                   target="_blank"
                   rel="noopener noreferrer"
                 >Bronze model source</a>
@@ -455,7 +457,7 @@ WHERE record_id &gt; (SELECT MAX(record_id) FROM {{ this }})
                 </p>
                 <a
                   class="project-detail-text-link"
-                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/silver/silver_stock_data.sql"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/silver/silver_stock_data.sql"
                   target="_blank"
                   rel="noopener noreferrer"
                 >Silver model source</a>
@@ -493,10 +495,111 @@ WHERE record_rank = 1</code></pre>
             </div>
             <a
               class="project-detail-text-link"
-              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/tree/main/dbt/dbt_stock_quotes_transformation/models"
+              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/tree/master/dbt/dbt_stock_quotes_transformation/models"
               target="_blank"
               rel="noopener noreferrer"
             >Browse the dbt models</a>
+          </div>
+        </section>
+
+        <section id="dbt-docs" class="project-detail-section stock-dbt-docs-section" aria-labelledby="dbt-docs-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="dbt-docs-title">Documented sources and models</h2>
+              <p>
+                Source tables and silver models define descriptions for the
+                dataset and its columns, alongside tests for important keys.
+                This metadata can be surfaced in generated dbt documentation
+                to make the data contract and model lineage easier to explore.
+              </p>
+            </div>
+            <div class="stock-dbt-docs-grid">
+              <article>
+                <h3>Source columns</h3>
+                <pre class="project-code"><code>sources:
+  - name: source
+    tables:
+      - name: raw_company_profiles
+        description: Holds the company information / profiles such as names, market cap, ipo date, etc
+        columns:
+          - name: record_id
+            description: Primary Key for the record
+            data_tests:
+              - unique
+              - not_null</code></pre>
+                <a
+                  class="project-detail-text-link"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View source definitions</a>
+              </article>
+              <article>
+                <h3>Silver model columns</h3>
+                <pre class="project-code"><code>models:
+  - name: silver_company_profiles
+                    description: "Company profile data extracted from JSON. Contains company data like name, IPO dates, market cap, etc."
+    columns:
+                      - name: record_id
+                        description: "Primary Key, uniquely identifies each profile record."
+                        data_tests:
+                          - unique
+                          - not_null
+      - name: company_name
+                        description: "Official registered name of the company (e.g., Apple Inc, Cisco Systems Inc)."
+        data_tests:
+          - not_null
+      - name: symbol
+        description: "Stock ticker symbol (e.g., CSCO, GOOGL)."
+        data_tests:
+          - not_null</code></pre>
+                <a
+                  class="project-detail-text-link"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/silver/schema.yml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View silver model documentation</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="dbt-cloud" class="project-detail-section stock-dbt-cloud-section" aria-labelledby="dbt-cloud-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="dbt-cloud-title">dbt Cloud orchestration</h2>
+              <p>
+                dbt Cloud orchestrates the dbt transformation and test jobs,
+                separate from the upstream Kafka streaming and Airflow/Snowflake
+                loading stages. I maintain separate development and production
+                environments with environment-specific connection profiles, so
+                development work stays isolated from production jobs.
+              </p>
+              <p>
+                Production dbt jobs run about every 20 minutes. Once new records
+                reach Snowflake, that cadence refreshes the dbt models to
+                support near-real-time reporting; it is not an instantaneous
+                end-to-end refresh.
+              </p>
+              <p>
+                The Nov 23–30, 2026 run history shown below records 123
+                completed runs: 122 succeeded and one errored, for a 99.19%
+                success rate.
+              </p>
+            </div>
+            <figure class="project-detail-figure stock-dbt-cloud-figure">
+              <img
+                src="assets/images/stock-market/dbt-cloud-run-history.png"
+                alt="dbt Cloud run history for November 23–30, 2026, showing 123 completed runs, 122 successful runs, one error, and a 99.19% success rate."
+                width="1229"
+                height="768"
+                loading="lazy"
+              >
+              <figcaption>
+                dbt Cloud job runs, Nov 23–30, 2026: 122 successful, one
+                errored, and a 99.19% success rate.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -533,13 +636,13 @@ WHERE record_rank = 1</code></pre>
     - not_null</code></pre>
               <a
                 class="project-detail-text-link"
-                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
                 target="_blank"
                 rel="noopener noreferrer"
               >View source checks</a>
               <a
                 class="project-detail-text-link"
-                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/silver/schema.yml"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/master/dbt/dbt_stock_quotes_transformation/models/silver/schema.yml"
                 target="_blank"
                 rel="noopener noreferrer"
               >View silver model checks</a>
@@ -553,10 +656,8 @@ WHERE record_rank = 1</code></pre>
               <h2 id="screenshots-title">Power BI stock movements</h2>
               <p>
                 Compare each ticker's intraday movement with its previous
-                close. The NVDA capture also shows the market-day selector;
-                the dbt lineage capture is in the company-model section.
+                close. The NVDA capture also shows the market-day selector.
               </p>
-              <a class="project-detail-text-link" href="#company-model-lineage">View the dbt lineage capture</a>
             </div>
             <div class="stock-screenshot-grid">
               <figure class="stock-screenshot-figure stock-screenshot-figure--wide">
@@ -588,16 +689,6 @@ WHERE record_rank = 1</code></pre>
                   loading="lazy"
                 >
                 <figcaption>NVDA intraday movement compared with the previous close at $155.38.</figcaption>
-              </figure>
-              <figure class="stock-screenshot-figure stock-screenshot-figure--wide">
-                <img
-                  src="assets/images/stock-market/dbt-source-freshness.png"
-                  alt="VS Code view of the dbt source freshness configuration for company profile and financial sources."
-                  width="1229"
-                  height="768"
-                  loading="lazy"
-                >
-                <figcaption>dbt source-freshness configuration and model checks.</figcaption>
               </figure>
             </div>
           </div>

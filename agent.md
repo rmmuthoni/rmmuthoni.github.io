@@ -14,7 +14,7 @@ This document defines the order an AI coding agent should follow when building o
 
 ### Navigation
 - Build the sticky header first using a flex layout that adapts from laptop to tablet to phone.
-- On wider layouts, arrange links left-to-right in page order: Home, My Stack, Experience, Certifications, Projects, Scratch pad, and Contact. Style the sticky header as a quiet Material Web app bar. On phones, show the hamburger button in the header and preserve the same link order in its menu.
+- On wider layouts, arrange links left-to-right in page order: Home, My Stack, Experience, Certifications, Projects, Dashboards, Scratch pad, and Contact. Style the sticky header as a quiet Material Web app bar. On phones, show the hamburger button in the header and preserve the same link order in its menu.
 - When links no longer fit, collapse them into an accessible hamburger menu with a clear name, state, keyboard operation, focus treatment, and close behavior.
 - Keep destinations consistent with real section IDs; prevent overflow and preserve a logical reading order.
 
@@ -41,8 +41,16 @@ This document defines the order an AI coding agent should follow when building o
 ### Projects
 - Build four featured project previews with an image, title, concise description, and link to fuller project details when available.
 - Lead each project detail page with its relevant image, blend it into the page background, and overlay the project title near its lower edge.
+- Give architecture diagrams a section background that blends with the diagram canvas while keeping labels and flow details legible.
 - Include a separate GitHub/source-code link when provided and distinguish it from the details link.
+- Label project-detail buttons “More about this project” and use square corners; keep case-study navigation comfortably spaced on mobile.
+- For the stock-market case study, describe dbt Cloud as orchestrating the dbt jobs only, explain the separate dev/prod environments and profiles and the roughly 20-minute production cadence, and report the run-history results accurately.
+- Show excerpts from the actual source and Silver model documentation, and omit the VS Code screenshot.
 - Use clearly marked placeholders for missing content; never invent facts, outcomes, or URLs.
+
+### Dashboards
+- Feature the supplied Power BI Stock Market Overview screenshot and link it to the stock market case study.
+- Keep other dashboard slots clearly labeled as placeholders until their reports and project details are ready to share.
 
 ### Scratch pad
 - Show a visual process such as a rough paper idea, a BI dashboard sketch, and the realized work on a laptop.
@@ -54,7 +62,7 @@ This document defines the order an AI coding agent should follow when building o
 
 ## Quality checks
 
-- Check that Navigation, Hero, My Stack, Experience, Certifications, Projects, Scratch Pad, Contact, and Footer appear in order and are reachable.
+- Check that Navigation, Hero, My Stack, Experience, Certifications, Projects, Dashboards, Scratch Pad, Contact, and Footer appear in order and are reachable.
 - Check flex navigation and the hamburger at laptop, tablet, and phone widths; prevent clipping and horizontal overflow.
 - Use semantic HTML, descriptive alternatives for meaningful images, visible keyboard focus, and sufficient contrast.
 - Keep essential content available without JavaScript; respect reduced-motion preferences for lanyard and scroll-cue motion.

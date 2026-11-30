@@ -15,7 +15,7 @@
 
 ## 4. Goals and success criteria
 - Visitors can identify who the owner is and what they do from the opening section.
-- Visitors can reach the stack, experience, projects, scratch work, and contact; project entries explain the work, role, tools, or outcomes.
+- Visitors can reach the stack, experience, projects, dashboards, scratch work, and contact; project entries explain the work, role, tools, or outcomes.
 - The layout remains readable on phones, tablets, and desktop screens, with content and links accessible by keyboard and assistive technology.
 - Content can be updated without redesigning the information architecture.
 - The site and its local assets can be published and checked using GitHub Pages.
@@ -33,6 +33,7 @@
 - **Must have:** Responsive portfolio layout with Navigation, Hero, My Stack, Experience, Certifications, Projects, Scratch Pad, Contact, and Footer sections.
 - **Must have:** Material Web app bar navigation adapting from laptop to tablet and phone, with links in page order and an accessible hamburger on smaller screens.
 - **Must have:** Four featured project previews and a clear route to fuller project details and imagery when available.
+- **Must have:** A dashboard showcase with the supplied Power BI stock-market report, a link to its case study, and clearly labeled placeholders for future reports.
 - **Must have:** Scannable project and experience content with accessible navigation, meaningful image alternatives, and readable color contrast.
 - **Should have:** Project imagery, live project links, source-code links, and downloadable documents when supplied.
 - **Should have:** Dates or short captions for scratch-pad entries where useful.
@@ -42,7 +43,7 @@
 
 ## 8. Information architecture and core features
 ### 8.1 Navigation
-- Keep the header sticky and style it as a Material Web app bar. Arrange the links in page order—Home, My Stack, Experience, Certifications, Projects, Scratch pad, Contact—and adapt the layout across devices without clipping.
+- Keep the header sticky and style it as a Material Web app bar. Arrange the links in page order—Home, My Stack, Experience, Certifications, Projects, Dashboards, Scratch pad, Contact—and adapt the layout across devices without clipping.
 - Collapse links into a keyboard-accessible hamburger when they cannot fit; provide clear open, close, and focus states.
 
 ### 8.2 Hero
@@ -69,19 +70,28 @@
 ### 8.6 Projects
 - Feature four compact project previews in a looping, right-to-left marquee with a pause control and reduced-motion support. Link the supplied retail analytics and stock market streaming projects to full detail pages and source repositories; keep unsupplied previews visibly marked as placeholders.
 - Format supplied project detail pages as editorial case studies with a relevant lead image blended into the page background and the project title overlaid near its lower edge, followed by the owner portrait and author name, repository date, background, objectives, relevant visuals, and links to the source repository.
+- Blend architecture diagrams into their case-study section backgrounds while preserving the contrast and readability of their labels and flow.
+- Label project-detail buttons “More about this project” and use square corners consistent with the site's other buttons.
+- Describe dbt Cloud as orchestration for the dbt transformation/test jobs only, separate from upstream streaming and loading. Explain the separate development and production environments/profiles and the roughly 20-minute production cadence without implying instantaneous end-to-end updates.
+- Show source and Silver model documentation excerpts from the repository. Omit the VS Code screenshot.
+- Show the supplied dbt Cloud run history accurately, including its 122 successful runs, one error, and 99.19% success rate in the displayed week.
 - Include a GitHub/source link when one exists; distinguish project-detail and source-code actions.
 - Never invent project facts, links, or outcomes; label temporary sample content as placeholder content.
 
-### 8.7 Scratch pad
+### 8.7 Dashboards
+- Show the supplied Stock Market Overview Power BI screenshot as the featured dashboard and link it to the stock market streaming case study.
+- Include clearly labeled placeholders for additional dashboards until more reports and project details are supplied.
+
+### 8.8 Scratch pad
 - Showcase the making process, for example: rough paper idea, BI dashboard sketch, then implemented work shown on a laptop.
 - Explain each stage with a short caption; identify experiments or unfinished work clearly.
 
-### 8.8 Contact and footer
+### 8.9 Contact and footer
 - Provide a contact form delivered through the configured Formspree endpoint, a direct email link, approved profile links, attribution, and a back-to-top link.
 - Do not present example contact information as real owner details.
 
 ## 9. Navigation and interaction
-- Navigation links lead to the relevant page sections in page order, starting with Home and continuing to My Stack, Experience, Certifications, Projects, Scratch pad, and Contact.
+- Navigation links lead to the relevant page sections in page order, starting with Home and continuing to My Stack, Experience, Certifications, Projects, Dashboards, Scratch pad, and Contact.
 - Provide visible interaction and focus states, and keep essential content available without JavaScript.
 - Use motion sparingly for the lanyard, scroll cue, and hero particle field; honor reduced-motion preferences.
 - A browser cannot guarantee physical haptic feedback, so the scroll prompt must communicate visually without requiring vibration.
@@ -89,7 +99,7 @@
 ## 10. Visual and content direction
 - Use readable typography, consistent spacing, and a restrained personal color palette.
 - Use Material Web components loaded from a pinned CDN import map for navigation and primary actions. Keep UI corners square, apply the Experience section's background color consistently across page sections, and retain the established portfolio palette and particle background.
-- Establish a clear hierarchy from hero to experience, projects, scratch pad, and contact.
+- Establish a clear hierarchy from hero to experience, projects, dashboards, scratch pad, and contact.
 - Use relevant imagery and concise descriptions; distinguish previews from full project case studies.
 
 ## 11. Accessibility, responsiveness, and quality
@@ -108,10 +118,11 @@
 - Document publishing instructions in the project README as implementation evolves.
 
 ## 13. Acceptance criteria
-- Navigation, hero, My Stack, experience, certifications, projects, scratch pad, contact, and footer exist in the specified order.
+- Navigation, hero, My Stack, experience, certifications, projects, dashboards, scratch pad, contact, and footer exist in the specified order.
 - The desktop navigation follows page order, starting with Home. On mobile, the header shows only the hamburger button, which contains the same ordered section links.
 - Hero content introduces the owner over the interactive particle field and has a visible scroll invitation without reserving space for the background or lanyard.
 - Experience presents the two supplied roles and responsibilities; Certifications presents the supplied DP-600 credential; four project previews include details and source links for the two supplied projects, with remaining preview slots marked as placeholders.
+- Dashboards includes the supplied Stock Market Overview screenshot, links it to the stock market case study, and labels additional dashboard slots as placeholders.
 - Project, experience, and scratch-pad content uses supplied facts or visibly marked placeholders.
 - The interface adapts to common mobile and desktop widths and remains readable.
 - Keyboard navigation, link focus, image alternatives, and contrast receive a basic accessibility check.
