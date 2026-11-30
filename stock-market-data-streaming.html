@@ -550,26 +550,46 @@ WHERE record_rank = 1</code></pre>
         <section class="project-detail-section stock-screenshots-section" aria-labelledby="screenshots-title">
           <div id="screenshots" class="project-detail-inner">
             <div class="project-detail-copy">
-              <h2 id="screenshots-title">Project screenshots</h2>
+              <h2 id="screenshots-title">Power BI stock movements</h2>
               <p>
-                These captures show the Power BI output and configured
-                source-freshness checks. The dbt lineage capture is in the
-                company-model section.
+                Compare each ticker's intraday movement with its previous
+                close. The NVDA capture also shows the market-day selector;
+                the dbt lineage capture is in the company-model section.
               </p>
               <a class="project-detail-text-link" href="#company-model-lineage">View the dbt lineage capture</a>
             </div>
             <div class="stock-screenshot-grid">
               <figure class="stock-screenshot-figure stock-screenshot-figure--wide">
                 <img
-                  src="assets/images/stock-market/power-bi-dashboard.png"
-                  alt="Power BI Stock Market Overview report filtered to ADBE, with a price chart and tables of market gainers and losers."
-                  width="1322"
+                  src="assets/images/stock-market/power-bi-dashboard-previous-close.png"
+                  alt="Power BI Stock Market Overview filtered to ADBE, with intraday price movement and a dashed reference line showing the previous close at 232.08."
+                  width="1229"
                   height="768"
                   loading="lazy"
                 >
-                <figcaption>Power BI Stock Market Overview report.</figcaption>
+                <figcaption>ADBE intraday movement compared with the previous close at $232.08.</figcaption>
               </figure>
               <figure class="stock-screenshot-figure">
+                <img
+                  src="assets/images/stock-market/power-bi-dashboard-amd.png"
+                  alt="Power BI Stock Market Overview filtered to AMD, with intraday price movement and a dashed reference line showing the previous close at 413.27."
+                  width="1229"
+                  height="768"
+                  loading="lazy"
+                >
+                <figcaption>AMD intraday movement compared with the previous close at $413.27.</figcaption>
+              </figure>
+              <figure class="stock-screenshot-figure">
+                <img
+                  src="assets/images/stock-market/power-bi-dashboard-nvda.png"
+                  alt="Power BI Stock Market Overview filtered to NVDA, with intraday price movement, a dashed reference line showing the previous close at 155.38, and the market-day selector open."
+                  width="1229"
+                  height="768"
+                  loading="lazy"
+                >
+                <figcaption>NVDA intraday movement compared with the previous close at $155.38.</figcaption>
+              </figure>
+              <figure class="stock-screenshot-figure stock-screenshot-figure--wide">
                 <img
                   src="assets/images/stock-market/dbt-source-freshness.png"
                   alt="VS Code view of the dbt source freshness configuration for company profile and financial sources."
