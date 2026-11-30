@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f2ec">
     <meta
       name="description"
-      content="Project background, objectives, and architecture for a stock market streaming pipeline built with Kafka, Airflow, Snowflake, dbt, and Power BI."
+      content="A technical case study of a Finnhub stock-quote pipeline using Kafka, AWS S3, Airflow, Snowflake, dbt, and Power BI."
     >
     <title>Stock Market Data Streaming — Muthoni, Rogers</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
     >
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
+  <body class="stock-market-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header project-detail-header">
       <nav class="site-nav project-detail-nav" aria-label="Project navigation">
@@ -28,123 +28,568 @@
     </header>
 
     <main id="main" class="project-detail-main">
-      <article>
-      <section class="project-detail-hero section-shell" aria-labelledby="project-title">
-        <div class="project-detail-intro">
-          <figure class="project-detail-cover project-detail-cover--stock">
-            <img
-              src="assets/images/stock-market-data-architecture.png"
-              alt="Stock quote architecture connecting Finnhub, Kafka, an AWS S3 bucket, Snowflake, dbt, Airflow, and Power BI."
-              width="1703"
-              height="860"
-            >
-            <div class="project-detail-cover-copy">
-              <h1 id="project-title">Stock Market Data Streaming</h1>
-              <p class="project-detail-subtitle">
-                Finnhub, Kafka, AWS S3, Snowflake, dbt, Airflow &amp; Power BI
-              </p>
-            </div>
-          </figure>
-          <div class="project-byline">
-            <img src="assets/images/rogers_photo.jpeg" alt="Muthoni, Rogers" width="56" height="56">
-            <p>
-              <span class="project-byline-author">Muthoni, Rogers</span>
-              <span class="project-byline-date">Repository created <time datetime="2026-11-07">November 7, 2026</time></span>
-            </p>
-          </div>
-          <p class="project-detail-lede">
-            A complete data path that streams Finnhub stock quotes through Kafka,
-            stages records in an AWS S3 bucket, and prepares curated
-            Snowflake datasets for Power BI.
-          </p>
-          <ul class="project-detail-tools" aria-label="Project technologies">
-            <li><img src="assets/icons/kafka.svg" alt="Apache Kafka"></li>
-            <li><img src="assets/icons/airflow.svg" alt="Apache Airflow"></li>
-            <li><img src="assets/icons/snowflake.svg" alt="Snowflake"></li>
-            <li><img src="assets/icons/dbt.svg" alt="dbt"></li>
-            <li><img src="assets/icons/power-bi.svg" alt="Power BI"></li>
-          </ul>
-          <a
-            class="project-detail-action"
-            href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi"
-            target="_blank"
-            rel="noopener noreferrer"
-          ><img src="assets/icons/github.svg" alt="" aria-hidden="true">View project source</a>
-        </div>
-      </section>
-
-        <section class="project-detail-section project-detail-background" aria-labelledby="background-title">
-          <div class="project-detail-inner project-detail-two-column">
-            <h2 id="background-title">Project background</h2>
-            <p>
-              Stock quotes are useful for analysis when they can be collected
-              continuously, retained as raw records, and shaped into datasets
-              ready for reporting. This project connects event streaming,
-              object storage, orchestration, warehouse loading, data modeling,
-              and business intelligence in one workflow.
-            </p>
-          </div>
-        </section>
-
-        <section class="project-detail-section project-detail-objectives" aria-labelledby="objectives-title">
-          <div class="project-detail-inner project-detail-two-column">
-            <h2 id="objectives-title">Project objectives</h2>
-            <ul class="project-objectives-list">
-              <li>Retrieve stock market quotes from the Finnhub API.</li>
-              <li>Stream quote messages through Kafka and stage raw JSON in an AWS S3 bucket.</li>
-              <li>Load staged records into Snowflake using an Airflow-managed workflow.</li>
-              <li>Transform warehouse data through bronze, silver, and gold layers with dbt.</li>
-              <li>Publish curated gold-layer datasets for Power BI reporting.</li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="project-detail-section project-detail-architecture" aria-labelledby="architecture-title">
-          <div class="project-detail-inner">
-            <div class="project-detail-copy">
-              <h2 id="architecture-title">Architecture and data flow</h2>
+      <article class="stock-case-study">
+        <section class="project-detail-hero section-shell" aria-labelledby="project-title">
+          <div class="project-detail-intro">
+            <figure class="project-detail-cover project-detail-cover--stock">
+              <img
+                src="assets/images/stock-market-data-architecture.png"
+                alt="Architecture diagram showing Finnhub quotes flowing through Kafka and an AWS S3 bucket into Snowflake bronze, silver, and gold layers, then Power BI."
+                width="1703"
+                height="860"
+                fetchpriority="high"
+              >
+              <div class="project-detail-cover-copy">
+                <h1 id="project-title" class="stock-reveal">Stock Market Data Streaming</h1>
+                <p class="project-detail-subtitle stock-reveal">
+                  Finnhub quotes, from event stream to Power BI
+                </p>
+              </div>
+            </figure>
+            <div class="project-byline stock-reveal">
+              <img src="assets/images/rogers_photo.jpeg" alt="Muthoni, Rogers" width="56" height="56">
               <p>
-                A streaming producer and consumer handle quote collection and
-                staging. Airflow schedules the staged-data load into Snowflake;
-                dbt builds the medallion layers, and Power BI connects to the
-                curated gold data.
+                <span class="project-byline-author">Muthoni, Rogers</span>
+                <span class="project-byline-date">Repository created <time datetime="2026-11-07">November 7, 2026</time></span>
               </p>
+            </div>
+            <p class="project-detail-lede stock-reveal">
+              A working data-engineering path: a Python producer polls Finnhub,
+              Kafka carries quote events, an AWS S3 bucket stages JSON, and Airflow
+              loads Snowflake models that dbt shapes for Power BI. Docker Compose
+              runs the pipeline services locally.
+            </p>
+            <ul class="project-detail-tools" aria-label="Project technologies">
+              <li><img src="assets/icons/kafka.svg" alt="Apache Kafka"></li>
+              <li><img src="assets/icons/airflow.svg" alt="Apache Airflow"></li>
+              <li><img src="assets/icons/docker.svg" alt="Docker"></li>
+              <li><img src="assets/icons/snowflake.svg" alt="Snowflake"></li>
+              <li class="project-detail-tool--dbt"><img src="assets/icons/dbt.svg" alt="dbt"></li>
+              <li><img src="assets/icons/power-bi.svg" alt="Power BI"></li>
+            </ul>
+            <a
+              class="project-detail-action stock-reveal"
+              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><img src="assets/icons/github.svg" alt="" aria-hidden="true">Explore the source code</a>
+            <nav class="stock-case-nav" aria-label="Case study sections">
+              <a href="#lineage">Data lineage</a>
+              <a href="#streaming">Kafka and AWS S3</a>
+              <a href="#orchestration">Airflow and Snowflake</a>
+              <a href="#dbt">dbt models and tests</a>
+              <a href="#screenshots">Project screenshots</a>
+            </nav>
+          </div>
+        </section>
+
+        <section class="project-detail-section project-detail-background" aria-labelledby="overview-title">
+          <div class="project-detail-inner project-detail-two-column">
+            <h2 id="overview-title">The engineering problem</h2>
+            <p>
+              Market quotes arrive as API responses, not as reporting tables.
+              This project connects event collection, durable raw-file staging,
+              scheduled warehouse loading, tested transformations, and BI
+              outputs. Raw quote JSON is stored in an AWS S3 bucket before
+              orchestration moves it into Snowflake.
+            </p>
+          </div>
+        </section>
+
+        <section id="lineage" class="project-detail-section stock-lineage-section" aria-labelledby="lineage-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="lineage-title">Data lineage: quote event to BI model</h2>
+              <p>
+                Follow one quote through the implemented pipeline. Each layer
+                has a specific job, and the Snowflake objects are connected by
+                dbt source and model references.
+              </p>
+            </div>
+            <ol class="stock-lineage">
+              <li class="stock-reveal">
+                <h3>Finnhub API</h3>
+                <p>The producer requests quotes for the configured ticker symbols and adds the symbol, fetch timestamp, and source metadata.</p>
+              </li>
+              <li class="stock-reveal">
+                <h3>Kafka topic</h3>
+                <p>Each serialized quote is published as a message to <code>stock-quotes</code>.</p>
+              </li>
+              <li class="stock-reveal">
+                <h3>AWS S3 bucket</h3>
+                <p>The consumer writes JSON objects under <code>new/</code>; Airflow later copies processed objects to <code>archive/</code>.</p>
+              </li>
+              <li class="stock-reveal">
+                <h3>Airflow and Snowflake stage</h3>
+                <p>A 15-minute DAG downloads new files, uploads them to a Snowflake stage, then copies staged JSON into the raw table.</p>
+              </li>
+              <li class="stock-reveal">
+                <h3>Bronze: <code>bronze_stock_data</code></h3>
+                <p>An incremental append model preserves raw source records and uses the source record ID to select newer rows.</p>
+              </li>
+              <li class="stock-reveal">
+                <h3>Silver: <code>silver_stock_data</code></h3>
+                <p>An incremental merge deduplicates by source filename, extracts typed quote fields, rounds prices, and derives the market date.</p>
+              </li>
+              <li class="stock-reveal">
+                <h3>Gold: reporting models</h3>
+                <p><code>gold_stock_data</code> and <code>gold_daily_summary</code> provide curated quote data for Power BI; profile and financial models are also present.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="company-models" class="project-detail-section stock-company-section" aria-labelledby="company-models-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="company-models-title">Company profiles and financials, joined into one model</h2>
+              <p>
+                Alongside quote streaming, the project transforms company
+                profiles and financial fundamentals through their own
+                bronze, silver, and gold models. The final
+                <code>dim_full_company_profile</code> joins both gold outputs
+                on <code>symbol</code>, giving Power BI one consolidated
+                company-level source for profile attributes, market
+                capitalization, share counts, 52-week range, and earnings
+                metrics.
+              </p>
+            </div>
+            <div class="stock-company-lineage">
+              <div class="stock-company-lineage-track">
+                <h3>Company profiles</h3>
+                <div class="stock-company-lineage-flow" aria-label="Company profile model path">
+                  <code>raw_company_profiles</code><span aria-hidden="true">→</span>
+                  <code>bronze_company_profiles</code><span aria-hidden="true">→</span>
+                  <code>silver_company_profiles</code><span aria-hidden="true">→</span>
+                  <code>gold_company_profiles</code>
+                </div>
+              </div>
+              <div class="stock-company-lineage-track">
+                <h3>Company financials</h3>
+                <div class="stock-company-lineage-flow" aria-label="Company financial model path">
+                  <code>raw_company_financials</code><span aria-hidden="true">→</span>
+                  <code>bronze_company_financials</code><span aria-hidden="true">→</span>
+                  <code>silver_company_financials</code><span aria-hidden="true">→</span>
+                  <code>gold_company_financials</code>
+                </div>
+              </div>
+              <div class="stock-company-lineage-final">
+                <h3>Single company-level source for BI</h3>
+                <code>dim_full_company_profile</code>
+                <p>Left-joins profile and financial gold models on the company ticker symbol.</p>
+              </div>
+            </div>
+            <div class="stock-company-detail">
+              <div>
+                <h3>The final model joins on symbol</h3>
+                <p>
+                  The two upstream gold models retain their own incremental
+                  processing; this final model combines their fields into a
+                  company dimension and stamps the output with
+                  <code>last_update</code>.
+                </p>
+                <a
+                  class="project-detail-text-link"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/gold/dim_full_company_profile.sql"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Open dim_full_company_profile.sql</a>
+              </div>
+              <pre class="project-code"><code>FROM gold_company_profiles AS profiles
+LEFT JOIN gold_company_financials AS financials
+    ON profiles.symbol = financials.symbol</code></pre>
+            </div>
+            <figure class="stock-screenshot-figure stock-company-lineage-image">
+              <img
+                src="assets/images/stock-market/dbt-lineage.png"
+                alt="dbt lineage graph showing raw company profile and financial sources flowing through bronze, silver, and gold into dim_full_company_profile, alongside the stock quote model path."
+                width="1654"
+                height="503"
+                loading="lazy"
+              >
+              <figcaption>
+                Captured dbt lineage: the company profile and financial branches
+                converge into <code>dim_full_company_profile</code>.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="streaming" class="project-detail-section stock-stream-section" aria-labelledby="streaming-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="streaming-title">Kafka producer and consumer</h2>
+              <p>
+                The producer fetches a quote, attaches context, encodes the
+                payload as JSON, and publishes it. The consumer subscribes to
+                the same topic and polls for messages before handing them to the
+                bucket-writing step.
+              </p>
+            </div>
+            <div class="stock-code-grid">
+              <div class="stock-code-panel">
+                <div class="stock-code-heading">
+                  <h3>Publish a quote</h3>
+                  <a
+                    class="project-detail-text-link"
+                    href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/producers/finhub_stock_quotes_producer.py"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Producer source</a>
+                </div>
+                <pre class="project-code"><code>stock_quote = fetch_stock_data(symbol)
+if stock_quote:
+    producer.produce(
+        "stock-quotes",
+        value=json.dumps(stock_quote).encode("utf-8"),
+        callback=delivery_report,
+    )
+    producer.flush()</code></pre>
+                <p class="stock-code-caption">
+                  The producer's configured symbol list includes AAPL, NVDA,
+                  MSFT, AMZN, and other large-cap tickers. It pauses between
+                  polling cycles.
+                </p>
+              </div>
+              <div class="stock-code-panel">
+                <div class="stock-code-heading">
+                  <h3>Subscribe and poll</h3>
+                  <a
+                    class="project-detail-text-link"
+                    href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/consumers/finhub_stock_quotes_consumer.py"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Consumer source</a>
+                </div>
+                <pre class="project-code"><code>consumer = Consumer({
+    "bootstrap.servers": "localhost:29092",
+    "group.id": "stock_quote_consumer",
+    "auto.offset.reset": "earliest",
+})
+consumer.subscribe(["stock-quotes"])
+
+message = consumer.poll(timeout=1.0)
+if message is not None and not message.error():
+    quote = json.loads(message.value().decode("utf-8"))</code></pre>
+                <p class="stock-code-caption">
+                  The consumer group is <code>stock_quote_consumer</code>; the
+                  configured offset policy is <code>earliest</code>.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="project-detail-section project-detail-lifecycle" aria-labelledby="pipeline-title">
+        <section class="project-detail-section stock-storage-section" aria-labelledby="storage-title">
+          <div class="project-detail-inner stock-storage-layout">
+            <div class="project-detail-copy">
+              <h2 id="storage-title">AWS S3 as the raw landing zone</h2>
+              <p>
+                The consumer uses <code>boto3</code> with an endpoint URL and
+                credentials from environment variables to write quote JSON to
+                the AWS S3 bucket. Each object key
+                combines the ticker and fetch timestamp. Airflow downloads
+                objects from <code>new/</code>, copies them to <code>archive/</code>,
+                and removes the originals after the copy.
+              </p>
+              <a
+                class="project-detail-text-link"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/docker-compose.yaml"
+                target="_blank"
+                rel="noopener noreferrer"
+              >See the S3 bucket configuration</a>
+            </div>
+            <pre class="project-code stock-storage-code"><code>timestamp = stock_quote.get("fetched_at")
+key = f"new/{stock_quote.get('symbol')}-{timestamp}.json"
+
+s3_client.put_object(
+    Bucket=bucket_name,
+    Key=key,
+    Body=json.dumps(stock_quote),
+    ContentType="application/json",
+)</code></pre>
+          </div>
+        </section>
+
+        <section id="orchestration" class="project-detail-section stock-orchestration-section" aria-labelledby="orchestration-title">
           <div class="project-detail-inner">
             <div class="project-detail-copy">
-              <h2 id="pipeline-title">How the pipeline works</h2>
-              <p>Each part of the project moves quote data toward an analytics-ready reporting layer.</p>
+              <h2 id="orchestration-title">Airflow stages files into Snowflake</h2>
+              <p>
+                The DAG <code>ingest_stock_quotes_from_s3_to_snowflake</code>
+                runs every 15 minutes with catchup disabled. Its tasks download
+                bucket files, upload them to the Snowflake internal stage, and
+                execute the load. The DAG configures three retries with a
+                10-second delay.
+              </p>
             </div>
-            <ul class="stock-pipeline-list">
-              <li>
-                <h3>Collect quotes</h3>
-                <p>A producer requests quote data from Finnhub for configured stock symbols.</p>
-              </li>
-              <li>
-                <h3>Stream events</h3>
-                <p>Quote messages are published to the <code>stock-quotes</code> Kafka topic.</p>
-              </li>
-              <li>
-                <h3>Stage raw records</h3>
-                <p>A consumer writes each quote message as a JSON object to an AWS S3 bucket for raw-data staging.</p>
-              </li>
-              <li>
-                <h3>Orchestrate the load</h3>
-                <p>Airflow schedules the staged-file download and Snowflake loading tasks.</p>
-              </li>
-              <li>
-                <h3>Model warehouse data</h3>
-                <p>dbt organizes warehouse transformations into bronze, silver, and gold layers.</p>
-              </li>
-              <li>
-                <h3>Prepare reporting</h3>
-                <p>Power BI connects to gold-layer datasets for visual analysis and reporting.</p>
-              </li>
-            </ul>
+            <div class="stock-load-flow" aria-label="Airflow task order">
+              <p>Download from AWS S3</p>
+              <span aria-hidden="true">→</span>
+              <p>Upload to Snowflake stage</p>
+              <span aria-hidden="true">→</span>
+              <p>Copy into raw table</p>
+            </div>
+            <div class="stock-load-detail">
+              <div>
+                <h3>Snowflake landing point</h3>
+                <p>
+                  The DAG loads <code>PROD_STOCK_MARKET.STAGING.RAW_STOCK_MARKET_DATA</code>
+                  from <code>STG_RAW_STOCK_MARKET_DATA</code>, keeping the JSON
+                  payload and source filename for downstream lineage.
+                </p>
+              </div>
+              <pre class="project-code"><code>COPY INTO PROD_STOCK_MARKET.STAGING.RAW_STOCK_MARKET_DATA(src, file_name)
+FROM (
+    SELECT $1, METADATA$FILENAME
+    FROM @PROD_STOCK_MARKET.STAGING.STG_RAW_STOCK_MARKET_DATA
+)
+FILE_FORMAT = (FORMAT_NAME = 'PROD_STOCK_MARKET.STAGING.JSON_FORMAT')
+ON_ERROR = 'CONTINUE';</code></pre>
+            </div>
+            <p class="stock-operational-note">
+              Operational detail: the current DAG also removes files from the
+              Snowflake stage after the copy. Because the load uses
+              <code>ON_ERROR = 'CONTINUE'</code>, inspect task and load results
+              when validating rejected rows.
+            </p>
+            <a
+              class="project-detail-text-link"
+              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dags/stock_quotes.py"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Read the Airflow DAG</a>
+          </div>
+        </section>
+
+        <section id="dbt" class="project-detail-section stock-dbt-section" aria-labelledby="dbt-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="dbt-title">dbt: freshness, incremental models, and deduplication</h2>
+              <p>
+                dbt separates raw preservation from quote cleanup and reporting
+                logic. In the implemented project, bronze is incremental append,
+                silver is an incremental merge, and selected gold models use
+                incremental materializations too.
+              </p>
+            </div>
+
+            <div class="stock-dbt-detail">
+              <div class="stock-dbt-copy">
+                <h3>Source freshness watches ingestion time</h3>
+                <p>
+                  The dbt source uses <code>snowflake_ingest_ts</code> as its
+                  loaded-at field. A source older than six hours raises a
+                  warning; older than twelve hours raises an error. This checks
+                  arrival into Snowflake, not Finnhub's market-event timestamp.
+                </p>
+                <a
+                  class="project-detail-text-link"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Source freshness configuration</a>
+              </div>
+              <pre class="project-code"><code>config:
+  loaded_at_field: snowflake_ingest_ts
+  freshness:
+    warn_after: {count: 6, period: hour}
+    error_after: {count: 12, period: hour}</code></pre>
+            </div>
+
+            <div class="stock-dbt-detail">
+              <div class="stock-dbt-copy">
+                <h3>Bronze appends only unseen records</h3>
+                <p>
+                  The bronze model reads the declared raw Snowflake source.
+                  On incremental runs, it filters for record IDs greater than
+                  the current model's maximum, using append materialization.
+                </p>
+                <a
+                  class="project-detail-text-link"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/bronze/bronze_stock_data.sql"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Bronze model source</a>
+              </div>
+              <pre class="project-code"><code>{{ config(
+    materialized = 'incremental',
+                  incremental_strategy = 'append',
+                  on_schema_change = 'append_new_columns'
+) }}
+
+SELECT *
+FROM {{ source('source', 'raw_stock_market_data') }}
+{% if is_incremental() %}
+WHERE record_id &gt; (SELECT MAX(record_id) FROM {{ this }})
+{% endif %}</code></pre>
+            </div>
+
+            <div class="stock-dbt-detail stock-dbt-detail--reverse">
+              <div class="stock-dbt-copy">
+                <h3>Silver merges and removes duplicates</h3>
+                <p>
+                  Silver is also incremental, but merges on
+                  <code>record_id</code>. Before extracting JSON variant fields,
+                  it ranks rows by <code>file_name</code> and keeps the latest
+                  Snowflake ingestion timestamp, the project's explicit
+                  duplicate handling for Kafka rebalancing.
+                </p>
+                <a
+                  class="project-detail-text-link"
+                  href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/silver/silver_stock_data.sql"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Silver model source</a>
+              </div>
+              <div class="stock-dbt-code-stack">
+                <pre class="project-code"><code>{{ config(
+    materialized = 'incremental',
+    unique_key = 'record_id',
+    incremental_strategy = 'merge',
+    on_schema_change = 'sync_all_columns'
+) }}</code></pre>
+                <pre class="project-code"><code>ROW_NUMBER() OVER (
+    PARTITION BY file_name
+    ORDER BY snowflake_ingest_ts DESC
+) AS record_rank
+
+...
+WHERE record_rank = 1</code></pre>
+              </div>
+            </div>
+
+            <div class="stock-layer-list">
+              <article>
+                <h3>Bronze</h3>
+                <p><code>bronze_stock_data</code> incrementally appends raw source rows while retaining JSON and file metadata.</p>
+              </article>
+              <article>
+                <h3>Silver</h3>
+                <p><code>silver_stock_data</code> casts Finnhub fields, rounds quote values to two decimals, trims text, and derives <code>market_day</code>.</p>
+              </article>
+              <article>
+                <h3>Gold</h3>
+                <p><code>gold_stock_data</code> merges cleaned quote records; <code>gold_daily_summary</code> keeps the latest record per symbol for the daily reporting view.</p>
+              </article>
+            </div>
+            <a
+              class="project-detail-text-link"
+              href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/tree/main/dbt/dbt_stock_quotes_transformation/models"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Browse the dbt models</a>
+          </div>
+        </section>
+
+        <section class="project-detail-section stock-quality-section" aria-labelledby="quality-title">
+          <div class="project-detail-inner stock-quality-layout">
+            <div class="project-detail-copy">
+              <h2 id="quality-title">Data tests: what is covered today</h2>
+              <p>
+                The repository declares <code>unique</code> and
+                <code>not_null</code> checks for company profile and financial
+                identifiers; it also checks required fields such as profile
+                name and symbol. The source YAML includes record-ID tests for
+                those company tables.
+              </p>
+              <pre class="project-code"><code>columns:
+  - name: record_id
+    data_tests:
+      - unique
+      - not_null</code></pre>
+            </div>
+            <aside class="stock-coverage-note">
+              <h3>Stock-quote test coverage is a next step</h3>
+              <p>
+                The current dbt schema file does not declare model tests for
+                <code>silver_stock_data</code>, and the dbt
+                <code>tests/</code> directory contains no SQL test yet. The
+                quote path does have freshness configuration and SQL
+                deduplication, but they are not substitutes for explicit
+                uniqueness, null, or accepted-value tests on the quote model.
+              </p>
+              <a
+                class="project-detail-text-link"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/silver/schema.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Review the declared dbt tests</a>
+            </aside>
+          </div>
+        </section>
+
+        <section class="project-detail-section stock-screenshots-section" aria-labelledby="screenshots-title">
+          <div id="screenshots" class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="screenshots-title">Project screenshots</h2>
+              <p>
+                Captured views show the live Power BI report and dbt lineage.
+                The remaining slots are ready for Kafka, AWS S3, and Airflow
+                screenshots from the running project.
+              </p>
+            </div>
+            <div class="stock-screenshot-grid">
+              <figure class="stock-screenshot-figure stock-screenshot-figure--wide">
+                <img
+                  src="assets/images/stock-market/power-bi-dashboard.png"
+                  alt="Power BI Stock Market Overview report filtered to ADBE, with a price chart and tables of market gainers and losers."
+                  width="1322"
+                  height="768"
+                  loading="lazy"
+                >
+                <figcaption>Power BI Stock Market Overview report.</figcaption>
+              </figure>
+              <figure class="stock-screenshot-figure">
+                <img
+                  src="assets/images/stock-market/dbt-source-freshness.png"
+                  alt="VS Code view of the dbt source freshness configuration and stock quote model lineage."
+                  width="1229"
+                  height="768"
+                  loading="lazy"
+                >
+                <figcaption>Source freshness settings and stock-model lineage.</figcaption>
+              </figure>
+              <figure class="stock-screenshot-slot">
+                <div class="stock-screenshot-slot__body">
+                  <p>Screenshot to add</p>
+                  <code>assets/images/stock-streaming/kafka-consumer.png</code>
+                </div>
+                <figcaption>Kafka topic and consumer output</figcaption>
+              </figure>
+              <figure class="stock-screenshot-slot">
+                <div class="stock-screenshot-slot__body">
+                  <p>Screenshot to add</p>
+                  <code>assets/images/stock-streaming/aws-s3-bucket.png</code>
+                </div>
+                <figcaption>AWS S3 <code>new/</code> and <code>archive/</code> objects</figcaption>
+              </figure>
+              <figure class="stock-screenshot-slot">
+                <div class="stock-screenshot-slot__body">
+                  <p>Screenshot to add</p>
+                  <code>assets/images/stock-streaming/airflow-dag.png</code>
+                </div>
+                <figcaption>Airflow DAG graph or successful task run</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="project-detail-section stock-repository-section" aria-labelledby="repository-title">
+          <div class="project-detail-inner project-detail-two-column">
+            <h2 id="repository-title">Explore the implementation</h2>
+            <p>
+              The source repository contains the producer, consumer, Airflow
+              DAGs, Docker Compose services, Snowflake loading scripts, and dbt
+              project. Review the code alongside the lineage above to see how
+              the pieces connect.
+              <a
+                class="project-detail-text-link"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Open the full GitHub repository</a>
+            </p>
           </div>
         </section>
       </article>
@@ -155,5 +600,27 @@
       <a href="index.html#projects">Back to projects <span aria-hidden="true">↑</span></a>
       <p class="footer-note">Muthoni, Rogers</p>
     </footer>
+    <script>
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const revealItems = document.querySelectorAll(".stock-reveal");
+
+      if (!reduceMotion.matches && "IntersectionObserver" in window) {
+        revealItems.forEach((item, index) => {
+          item.style.setProperty("--stock-reveal-delay", `${(index % 6) * 80}ms`);
+        });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        document.body.classList.add("stock-reveal-enabled");
+        revealItems.forEach((item) => revealObserver.observe(item));
+      }
+    </script>
   </body>
 </html>

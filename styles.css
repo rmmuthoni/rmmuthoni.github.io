@@ -413,7 +413,7 @@ h1 {
 }
 
 .tool-icon--dbt {
-  width: 3rem;
+  width: 4.75rem;
 }
 
 @keyframes stack-scroll {
@@ -2180,5 +2180,538 @@ summary:focus-visible {
   .project-code {
     padding: 1rem;
     font-size: 0.85rem;
+  }
+}
+
+.stock-case-study {
+  --stock-content-width: 1200px;
+}
+
+.stock-market-page {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgb(24 92 87 / 12%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(24 92 87 / 12%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.stock-market-page .project-detail-main {
+  background: transparent;
+}
+
+.stock-market-page .project-detail-hero {
+  background: rgb(244 242 236 / 76%);
+}
+
+.stock-market-page .project-detail-background,
+.stock-market-page .stock-stream-section,
+.stock-market-page .stock-storage-section,
+.stock-market-page .stock-company-section,
+.stock-market-page .stock-dbt-section,
+.stock-market-page .stock-quality-section {
+  background-color: rgb(255 255 255 / 76%);
+}
+
+.stock-case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.stock-case-nav a {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgb(24 92 87 / 28%);
+  border-radius: 999px;
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 0.25rem;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.stock-case-nav a:hover,
+.stock-case-nav a:focus-visible {
+  transform: translateY(-2px);
+  background: var(--teal-light);
+}
+
+.stock-case-nav a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.project-detail-tools li.project-detail-tool--dbt {
+  width: 4.75rem;
+}
+
+.project-detail-tools li.project-detail-tool--dbt img {
+  width: 4.75rem;
+  height: 2rem;
+}
+
+.stock-lineage-section,
+.stock-orchestration-section,
+.stock-screenshots-section {
+  background: var(--section-background);
+}
+
+.stock-lineage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stock-lineage li {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 3px solid var(--teal);
+}
+
+.stock-lineage h3,
+.stock-code-heading h3,
+.stock-load-detail h3,
+.stock-dbt-copy h3,
+.stock-layer-list h3,
+.stock-coverage-note h3 {
+  margin: 0 0 0.65rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.stock-lineage p,
+.stock-code-caption,
+.stock-load-detail p,
+.stock-dbt-copy p,
+.stock-layer-list p,
+.stock-coverage-note p,
+.stock-operational-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stock-code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.stock-code-panel {
+  min-width: 0;
+}
+
+.stock-code-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.stock-code-heading .project-detail-text-link {
+  margin-top: 0;
+}
+
+.stock-code-caption {
+  margin-top: 0.85rem;
+}
+
+.stock-stream-section {
+  background: #fff;
+}
+
+.stock-storage-section {
+  background: #fff;
+}
+
+.stock-storage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.stock-storage-layout .project-detail-copy {
+  margin-bottom: 0;
+}
+
+.stock-storage-code {
+  margin-top: 0.25rem;
+}
+
+.stock-load-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--paper);
+}
+
+.stock-load-flow p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stock-load-flow span {
+  color: var(--teal);
+  font-size: 1.4rem;
+}
+
+.stock-load-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 2rem;
+}
+
+.stock-operational-note {
+  max-width: 84ch;
+  margin-top: 1.5rem;
+}
+
+.stock-dbt-section {
+  background: #fff;
+}
+
+.stock-dbt-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 3rem;
+  padding-block: 2rem;
+}
+
+.stock-dbt-detail + .stock-dbt-detail {
+  border-top: 1px solid var(--line);
+}
+
+.stock-dbt-detail--reverse .stock-dbt-copy {
+  order: 2;
+}
+
+.stock-dbt-code-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.stock-dbt-detail--reverse .stock-dbt-code-stack {
+  order: 1;
+}
+
+.stock-layer-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stock-layer-list article {
+  min-width: 0;
+}
+
+.stock-quality-section {
+  background: #fff;
+}
+
+.stock-quality-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 3rem;
+}
+
+.stock-quality-layout .project-detail-copy {
+  margin-bottom: 0;
+}
+
+.stock-quality-layout .project-code {
+  margin-top: 1.5rem;
+}
+
+.stock-coverage-note {
+  padding: 1.5rem;
+  background: var(--section-background);
+}
+
+.stock-coverage-note .project-detail-text-link {
+  margin-top: 1rem;
+}
+
+.stock-screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.stock-screenshot-slot {
+  min-width: 0;
+  margin: 0;
+}
+
+.stock-screenshot-slot__body {
+  display: grid;
+  min-height: clamp(13rem, 27vw, 21rem);
+  place-content: center;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--md-outline);
+  background: rgb(255 255 255 / 54%);
+  text-align: center;
+}
+
+.stock-screenshot-slot__body p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.stock-screenshot-slot__body code {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.stock-screenshot-slot figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.stock-screenshot-slot--wide {
+  grid-column: 1 / -1;
+}
+
+.stock-screenshot-slot--wide .stock-screenshot-slot__body {
+  min-height: clamp(16rem, 38vw, 29rem);
+}
+
+.stock-screenshot-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.stock-screenshot-figure img {
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+.stock-screenshot-figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.stock-screenshot-figure--wide {
+  grid-column: 1 / -1;
+}
+
+.stock-company-section {
+  background: var(--paper);
+}
+
+.stock-company-lineage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  margin-bottom: 3rem;
+}
+
+.stock-company-lineage-track {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 3px solid var(--teal);
+}
+
+.stock-company-lineage-track h3,
+.stock-company-lineage-final h3,
+.stock-company-detail h3 {
+  margin: 0 0 0.8rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.stock-company-lineage-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stock-company-lineage-flow code {
+  padding: 0.3rem 0.45rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.stock-company-lineage-flow span {
+  color: var(--teal);
+  font-size: 1.1rem;
+}
+
+.stock-company-lineage-final {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--teal);
+}
+
+.stock-company-lineage-final h3 {
+  width: 100%;
+}
+
+.stock-company-lineage-final p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stock-company-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.stock-company-detail p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stock-company-detail .project-detail-text-link {
+  margin-top: 1rem;
+}
+
+.stock-company-lineage-image img {
+  max-height: 28rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.stock-repository-section {
+  background: var(--section-background);
+}
+
+.stock-repository-section .project-detail-text-link {
+  margin-top: 0.75rem;
+}
+
+.stock-reveal-enabled .stock-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 480ms ease var(--stock-reveal-delay, 0ms),
+    transform 480ms ease var(--stock-reveal-delay, 0ms);
+}
+
+.stock-reveal-enabled .stock-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .stock-lineage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stock-storage-layout,
+  .stock-quality-layout,
+  .stock-company-detail {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .stock-storage-layout .project-detail-copy,
+  .stock-quality-layout .project-detail-copy {
+    max-width: 70ch;
+  }
+}
+
+@media (max-width: 620px) {
+  .stock-case-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+
+  .stock-case-nav a {
+    justify-content: center;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .stock-lineage,
+  .stock-code-grid,
+  .stock-load-detail,
+  .stock-dbt-detail,
+  .stock-layer-list,
+  .stock-company-lineage,
+  .stock-screenshot-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .stock-company-lineage-final,
+  .stock-screenshot-figure--wide {
+    grid-column: auto;
+  }
+
+  .stock-company-lineage-flow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stock-company-lineage-flow span {
+    transform: rotate(90deg);
+  }
+
+  .stock-dbt-detail--reverse .stock-dbt-copy,
+  .stock-dbt-detail--reverse .stock-dbt-code-stack {
+    order: initial;
+  }
+
+  .stock-dbt-detail + .stock-dbt-detail {
+    padding-top: 1.75rem;
+  }
+
+  .stock-load-flow {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .stock-load-flow span {
+    transform: rotate(90deg);
+    transform-origin: left center;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .stock-screenshot-slot--wide {
+    grid-column: auto;
+  }
+
+  .stock-screenshot-slot__body,
+  .stock-screenshot-slot--wide .stock-screenshot-slot__body {
+    min-height: 14rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-reveal-enabled .stock-reveal,
+  .stock-reveal-enabled .stock-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
