@@ -18,7 +18,7 @@
     >
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body class="stock-market-page">
+  <body class="stock-market-page paper-grid-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header project-detail-header">
       <nav class="site-nav project-detail-nav" aria-label="Project navigation">
@@ -31,21 +31,12 @@
       <article class="stock-case-study">
         <section class="project-detail-hero section-shell" aria-labelledby="project-title">
           <div class="project-detail-intro">
-            <figure class="project-detail-cover project-detail-cover--stock">
-              <img
-                src="assets/images/stock-market-data-architecture.png"
-                alt="Architecture diagram showing Finnhub quotes flowing through Kafka and an AWS S3 bucket into Snowflake bronze, silver, and gold layers, then Power BI."
-                width="1703"
-                height="860"
-                fetchpriority="high"
-              >
-              <div class="project-detail-cover-copy">
-                <h1 id="project-title" class="stock-reveal">Stock Market Data Streaming</h1>
-                <p class="project-detail-subtitle stock-reveal">
-                  Finnhub quotes, from event stream to Power BI
-                </p>
-              </div>
-            </figure>
+            <div class="project-detail-hero-copy">
+              <h1 id="project-title" class="stock-reveal">Stock Market Data Streaming</h1>
+              <p class="project-detail-subtitle stock-reveal">
+                Finnhub quotes, from event stream to Power BI
+              </p>
+            </div>
             <div class="project-byline stock-reveal">
               <img src="assets/images/rogers_photo.jpeg" alt="Muthoni, Rogers" width="56" height="56">
               <p>
@@ -74,7 +65,9 @@
               rel="noopener noreferrer"
             ><img src="assets/icons/github.svg" alt="" aria-hidden="true">Explore the source code</a>
             <nav class="stock-case-nav" aria-label="Case study sections">
+              <a href="#architecture">Project architecture</a>
               <a href="#lineage">Data lineage</a>
+              <a href="#company-models">Company models</a>
               <a href="#streaming">Kafka and AWS S3</a>
               <a href="#orchestration">Airflow and Snowflake</a>
               <a href="#dbt">dbt models and tests</a>
@@ -93,6 +86,31 @@
               outputs. Raw quote JSON is stored in an AWS S3 bucket before
               orchestration moves it into Snowflake.
             </p>
+          </div>
+        </section>
+
+        <section id="architecture" class="project-detail-section project-detail-architecture" aria-labelledby="architecture-title">
+          <div class="project-detail-inner">
+            <div class="project-detail-copy">
+              <h2 id="architecture-title">Project architecture</h2>
+              <p>
+                The diagram shows how the pipeline connects Finnhub quote
+                collection, Kafka streaming, AWS S3 staging, Airflow loading,
+                Snowflake storage, dbt transformations, and Power BI reporting.
+                Docker Compose brings the project services together for local
+                development; the sections below unpack the data flow and models.
+              </p>
+            </div>
+            <figure class="project-detail-figure project-architecture-figure">
+              <img
+                src="assets/images/stock-market-data-architecture.png"
+                alt="Architecture diagram showing Finnhub quotes flowing through Kafka and an AWS S3 bucket into Snowflake bronze, silver, and gold layers, then Power BI."
+                width="1703"
+                height="860"
+                loading="lazy"
+              >
+              <figcaption>End-to-end architecture of the stock market data pipeline.</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -199,7 +217,7 @@
 LEFT JOIN gold_company_financials AS financials
     ON profiles.symbol = financials.symbol</code></pre>
             </div>
-            <figure class="stock-screenshot-figure stock-company-lineage-image">
+            <figure id="company-model-lineage" class="stock-screenshot-figure stock-company-lineage-image">
               <img
                 src="assets/images/stock-market/dbt-lineage.png"
                 alt="dbt lineage graph showing raw company profile and financial sources flowing through bronze, silver, and gold into dim_full_company_profile, alongside the stock quote model path."
@@ -485,36 +503,46 @@ WHERE record_rank = 1</code></pre>
         <section class="project-detail-section stock-quality-section" aria-labelledby="quality-title">
           <div class="project-detail-inner stock-quality-layout">
             <div class="project-detail-copy">
-              <h2 id="quality-title">Data tests: what is covered today</h2>
+              <h2 id="quality-title">Data quality from source to model</h2>
               <p>
-                The repository declares <code>unique</code> and
-                <code>not_null</code> checks for company profile and financial
-                identifiers; it also checks required fields such as profile
-                name and symbol. The source YAML includes record-ID tests for
-                those company tables.
+                dbt monitors source freshness using
+                <code>snowflake_ingest_ts</code>, warning after six hours and
+                erroring after twelve. Declared <code>unique</code> and
+                <code>not_null</code> tests validate raw company records and
+                their silver profile and financial models, checking record
+                identifiers, required symbols, profile names, and ingestion
+                timestamps before the data reaches reporting models.
               </p>
-              <pre class="project-code"><code>columns:
-  - name: record_id
-    data_tests:
-      - unique
-      - not_null</code></pre>
+              <pre class="project-code"><code>config:
+  loaded_at_field: snowflake_ingest_ts
+  freshness:
+    warn_after: {count: 6, period: hour}
+    error_after: {count: 12, period: hour}</code></pre>
             </div>
             <aside class="stock-coverage-note">
-              <h3>Stock-quote test coverage is a next step</h3>
+              <h3>Model-level validation</h3>
               <p>
-                The current dbt schema file does not declare model tests for
-                <code>silver_stock_data</code>, and the dbt
-                <code>tests/</code> directory contains no SQL test yet. The
-                quote path does have freshness configuration and SQL
-                deduplication, but they are not substitutes for explicit
-                uniqueness, null, or accepted-value tests on the quote model.
+                Company source definitions and silver model schemas declare
+                key checks at both stages. For example, each record identifier
+                must be present and unique, while business identifiers and
+                ingestion timestamps must not be null.
               </p>
+              <pre class="project-code"><code>- name: record_id
+  data_tests:
+    - unique
+    - not_null</code></pre>
+              <a
+                class="project-detail-text-link"
+                href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/sources.yaml"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View source checks</a>
               <a
                 class="project-detail-text-link"
                 href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi/blob/main/dbt/dbt_stock_quotes_transformation/models/silver/schema.yml"
                 target="_blank"
                 rel="noopener noreferrer"
-              >Review the declared dbt tests</a>
+              >View silver model checks</a>
             </aside>
           </div>
         </section>
@@ -524,10 +552,11 @@ WHERE record_rank = 1</code></pre>
             <div class="project-detail-copy">
               <h2 id="screenshots-title">Project screenshots</h2>
               <p>
-                Captured views show the live Power BI report and dbt lineage.
-                The remaining slots are ready for Kafka, AWS S3, and Airflow
-                screenshots from the running project.
+                These captures show the Power BI output and configured
+                source-freshness checks. The dbt lineage capture is in the
+                company-model section.
               </p>
+              <a class="project-detail-text-link" href="#company-model-lineage">View the dbt lineage capture</a>
             </div>
             <div class="stock-screenshot-grid">
               <figure class="stock-screenshot-figure stock-screenshot-figure--wide">
@@ -543,33 +572,12 @@ WHERE record_rank = 1</code></pre>
               <figure class="stock-screenshot-figure">
                 <img
                   src="assets/images/stock-market/dbt-source-freshness.png"
-                  alt="VS Code view of the dbt source freshness configuration and stock quote model lineage."
+                  alt="VS Code view of the dbt source freshness configuration for company profile and financial sources."
                   width="1229"
                   height="768"
                   loading="lazy"
                 >
-                <figcaption>Source freshness settings and stock-model lineage.</figcaption>
-              </figure>
-              <figure class="stock-screenshot-slot">
-                <div class="stock-screenshot-slot__body">
-                  <p>Screenshot to add</p>
-                  <code>assets/images/stock-streaming/kafka-consumer.png</code>
-                </div>
-                <figcaption>Kafka topic and consumer output</figcaption>
-              </figure>
-              <figure class="stock-screenshot-slot">
-                <div class="stock-screenshot-slot__body">
-                  <p>Screenshot to add</p>
-                  <code>assets/images/stock-streaming/aws-s3-bucket.png</code>
-                </div>
-                <figcaption>AWS S3 <code>new/</code> and <code>archive/</code> objects</figcaption>
-              </figure>
-              <figure class="stock-screenshot-slot">
-                <div class="stock-screenshot-slot__body">
-                  <p>Screenshot to add</p>
-                  <code>assets/images/stock-streaming/airflow-dag.png</code>
-                </div>
-                <figcaption>Airflow DAG graph or successful task run</figcaption>
+                <figcaption>dbt source-freshness configuration and model checks.</figcaption>
               </figure>
             </div>
           </div>

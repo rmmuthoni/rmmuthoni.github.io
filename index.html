@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f2ec">
     <meta
       name="description"
-      content="Portfolio of Muthoni, Rogers. Explore experience, projects, and works in progress."
+      content="Portfolio of Muthoni, Rogers: data analytics, business intelligence, and analytics engineering projects."
     >
     <title>Muthoni, Rogers — Portfolio</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -17,36 +17,18 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="styles.css">
-    <script type="importmap">
-      {
-        "imports": {
-          "@material/web/": "https://esm.run/@material/web@2.5.0/"
-        }
-      }
-    </script>
-    <script type="module">
-      import "@material/web/button/text-button.js";
-    </script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@tsparticles/all@3.9.1/tsparticles.all.bundle.min.js"
-      defer
-    ></script>
     <script src="script.js" defer></script>
   </head>
-  <body>
-    <div id="tsparticles" aria-hidden="true"></div>
+  <body class="paper-grid-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
       <nav class="site-nav" aria-label="Main navigation">
         <div class="nav-links">
-          <md-text-button href="#top">Home</md-text-button>
-          <md-text-button href="#stack">My Stack</md-text-button>
-          <md-text-button href="#experience">Experience</md-text-button>
-          <md-text-button href="#certifications">Certifications</md-text-button>
-          <md-text-button href="#projects">Projects</md-text-button>
-          <md-text-button href="#scratch-pad">Scratch pad</md-text-button>
-          <md-text-button href="#contact">Contact</md-text-button>
+          <a href="#top">Home</a>
+          <a href="#stack">My Stack</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
 
         <button
@@ -62,13 +44,10 @@
       </nav>
 
       <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
-        <md-text-button href="#top">Home</md-text-button>
-        <md-text-button href="#stack">My Stack</md-text-button>
-        <md-text-button href="#experience">Experience</md-text-button>
-        <md-text-button href="#certifications">Certifications</md-text-button>
-        <md-text-button href="#projects">Projects</md-text-button>
-        <md-text-button href="#scratch-pad">Scratch pad</md-text-button>
-        <md-text-button href="#contact">Contact</md-text-button>
+        <a href="#top">Home</a>
+        <a href="#stack">My Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -217,207 +196,124 @@
         </div>
       </section>
 
-      <section class="experience section-shell" id="experience" aria-labelledby="experience-title">
-        <div class="experience-inner">
-          <div class="section-heading">
-            <h2 id="experience-title">Experience</h2>
-            <p>Business intelligence and analytics across financial services and operations.</p>
-          </div>
-
-          <div class="timeline">
-            <article class="timeline-entry">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <p class="timeline-dates">December 2025 – Present</p>
-                <h3>Business Intelligence Analyst</h3>
-                <p class="timeline-company">Sybyl Group · Kenya</p>
-                <ul>
-                  <li>
-                    Delivered BI and analytics solutions for financial institutions,
-                    including SACCOs and microfinance institutions, improving visibility
-                    into credit portfolio performance, revenue, collections, product
-                    performance, and operational KPIs.
-                  </li>
-                  <li>
-                    Used Snowflake and dbt to stage source data and build structured
-                    warehouse layers for downstream reporting and analysis.
-                  </li>
-                  <li>
-                    Built Power BI dashboards and management reports that helped
-                    stakeholders identify trends, variances, and performance gaps.
-                  </li>
-                  <li>
-                    Cleaned, validated, reconciled, and transformed operational and
-                    financial data to improve reporting reliability.
-                  </li>
-                  <li>
-                    Analyzed product adoption, revenue, sales pipelines, and operations
-                    to inform business performance discussions.
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article class="timeline-entry">
-              <div class="timeline-marker" aria-hidden="true"></div>
-              <div class="timeline-content">
-                <p class="timeline-dates">September – December 2024</p>
-                <h3>Intern, Data Analytics</h3>
-                <p class="timeline-company">Excellerate · India</p>
-                <ul>
-                  <li>
-                    Supported data analysis, reporting, and operational performance
-                    monitoring by preparing structured reports for management review.
-                  </li>
-                  <li>
-                    Analyzed business information to identify performance trends,
-                    data gaps, and operational issues.
-                  </li>
-                  <li>
-                    Maintained accurate records and coordinated with stakeholders to
-                    collect, validate, and reconcile information.
-                  </li>
-                  <li>
-                    Tracked finance, operations, marketing, and market research KPIs
-                    to improve visibility into performance and growth.
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <p class="timeline-note">More experience will be added as additional role details are ready.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="certifications section-shell" id="certifications" aria-labelledby="certifications-title">
-        <div class="certifications-inner">
-          <div class="section-heading">
-            <h2 id="certifications-title">Certifications</h2>
-          </div>
-          <article class="certification-item">
-            <h3>Microsoft Certified: Fabric Analytics Engineer Associate</h3>
-            <p>Microsoft <span aria-hidden="true">·</span> DP-600</p>
-          </article>
-        </div>
-      </section>
-
       <section class="projects section-shell" id="projects" aria-labelledby="projects-title">
         <div class="section-heading section-heading--split">
           <div>
-            <h2 id="projects-title">Projects</h2>
+            <h2 id="projects-title">Selected projects</h2>
           </div>
-          <p>Selected work and project notes.</p>
+          <p>
+            Data engineering, analytics, and modeling work across business,
+            finance, energy, and operations.
+          </p>
         </div>
 
-        <div class="project-marquee" role="region" aria-labelledby="projects-title">
-          <div class="project-track">
-            <div class="project-set">
-              <article class="project-card project-card--featured">
-                <a class="project-folder project-folder-cover" href="retail-store-analytics.html" aria-label="Open Retail Store Analytics project details">
-                    <span class="project-folder-tabs" aria-hidden="true">
-                      <span class="project-folder-tab"><img src="assets/icons/snowflake.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/icons/dbt.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/icons/power-bi.svg" alt=""></span>
-                    </span>
-                    <span class="project-folder-front">
-                      <img class="project-folder-preview" src="assets/images/Snowflake%20dbt%20Medallion%20Transformation%20Pipeline.png" alt="Snowflake and dbt medallion analytics pipeline." width="1536" height="576">
-                      <span class="project-folder-name">Retail Store Analytics with dbt, Snowflake &amp; Power BI</span>
-                      <span class="project-folder-action">Open folder</span>
-                    </span>
-                </a>
-              </article>
-
-              <article class="project-card">
-                <a class="project-folder project-folder-cover" href="stock-market-data-streaming.html" aria-label="Open Stock Market Data Streaming project details">
-                    <span class="project-folder-tabs" aria-hidden="true">
-                      <span class="project-folder-tab"><img src="assets/icons/kafka.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/icons/airflow.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/icons/snowflake.svg" alt=""></span>
-                    </span>
-                    <span class="project-folder-front">
-                      <img class="project-folder-preview" src="assets/images/stock-market-data-architecture.png" alt="Architecture diagram for the stock market streaming pipeline." width="1703" height="860">
-                      <span class="project-folder-name">Stock Market Data Streaming</span>
-                      <span class="project-folder-action">Open folder</span>
-                    </span>
-                </a>
-              </article>
-
-              <article class="project-card">
-                <details class="project-folder">
-                  <summary class="project-folder-cover">
-                    <span class="project-folder-tabs" aria-hidden="true">
-                      <span class="project-folder-tab"><img src="assets/images/project-visual-3.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/images/project-visual-3.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/images/project-visual-3.svg" alt=""></span>
-                    </span>
-                    <span class="project-folder-front">
-                      <img class="project-folder-preview" src="assets/images/project-visual-3.svg" alt="" width="720" height="450">
-                      <span class="project-folder-name">Project title to add</span>
-                      <span class="project-folder-action"><span class="project-folder-action-open">Open folder</span><span class="project-folder-action-close">Close folder</span></span>
-                    </span>
-                  </summary>
-                  <div class="project-body">
-                    <h3>Project notes</h3>
-                    <p>Add a short summary of the project and your contribution.</p>
-                    <details class="project-details">
-                      <summary>Project overview</summary>
-                      <p>Describe the problem, your approach, tools, and outcome here.</p>
-                    </details>
-                    <p class="project-link-placeholder">Project page and GitHub links to add</p>
-                  </div>
-                </details>
-              </article>
-
-              <article class="project-card">
-                <details class="project-folder">
-                  <summary class="project-folder-cover">
-                    <span class="project-folder-tabs" aria-hidden="true">
-                      <span class="project-folder-tab"><img src="assets/images/project-visual-4.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/images/project-visual-4.svg" alt=""></span>
-                      <span class="project-folder-tab"><img src="assets/images/project-visual-4.svg" alt=""></span>
-                    </span>
-                    <span class="project-folder-front">
-                      <img class="project-folder-preview" src="assets/images/project-visual-4.svg" alt="" width="720" height="450">
-                      <span class="project-folder-name">Project title to add</span>
-                      <span class="project-folder-action"><span class="project-folder-action-open">Open folder</span><span class="project-folder-action-close">Close folder</span></span>
-                    </span>
-                  </summary>
-                  <div class="project-body">
-                    <h3>Project notes</h3>
-                    <p>Add a short summary of the project and your contribution.</p>
-                    <details class="project-details">
-                      <summary>Project overview</summary>
-                      <p>Describe the problem, your approach, tools, and outcome here.</p>
-                    </details>
-                    <p class="project-link-placeholder">Project page and GitHub links to add</p>
-                  </div>
-                </details>
-              </article>
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>Retail Store Analytics</h3>
+            <p>
+              Shape retail source data through Snowflake and documented dbt
+              layers, then publish curated models for Power BI reporting.
+            </p>
+            <ul class="project-technologies" aria-label="Technologies used">
+              <li><img src="assets/icons/snowflake.svg" alt="">Snowflake</li>
+              <li class="project-technology--dbt"><img src="assets/icons/dbt.svg" alt="">dbt</li>
+              <li><img src="assets/icons/power-bi.svg" alt="">Power BI</li>
+            </ul>
+            <div class="project-links">
+              <a href="retail-store-analytics.html">Read case study</a>
+              <a href="https://github.com/rmmuthoni/data-modeling-with-dbt-snowflake-and-powerbi" target="_blank" rel="noopener noreferrer">GitHub repository</a>
             </div>
-          </div>
-        </div>
-        <button class="project-marquee-toggle" type="button" aria-pressed="false" hidden>Pause projects</button>
-      </section>
+          </article>
 
-      <section class="scratch-pad section-shell" id="scratch-pad" aria-labelledby="scratch-title">
-        <div class="scratch-inner">
-          <div class="section-heading">
-            <h2 id="scratch-title">Scratch pad</h2>
-            <p>A place for the rough drafts, experiments, and decisions behind the final work.</p>
-          </div>
-          <figure class="process-figure">
-            <img
-              src="assets/images/scratch-process.svg"
-              alt="Illustration of a paper idea moving to a dashboard sketch and then to a laptop. Replace with images of your real process."
-              width="1320"
-              height="530"
-            >
-            <figcaption>
-              <span><strong>Paper</strong> — Start with the rough idea.</span>
-              <span><strong>Sketch</strong> — Shape the dashboard and data story.</span>
-              <span><strong>Build</strong> — Bring the design into a working view.</span>
-            </figcaption>
-          </figure>
-          <p class="scratch-note">Replace this illustration with your own workflow images and captions.</p>
+          <article class="project-card">
+            <h3>Stock Market Data Streaming</h3>
+            <p>
+              Stream Finnhub quotes through Kafka and AWS S3, orchestrate
+              Snowflake loading with Airflow, and model reporting data with dbt.
+            </p>
+            <ul class="project-technologies" aria-label="Technologies used">
+              <li><img src="assets/icons/kafka.svg" alt="">Kafka</li>
+              <li><img src="assets/icons/airflow.svg" alt="">Airflow</li>
+              <li><img src="assets/icons/docker.svg" alt="">Docker</li>
+              <li><img src="assets/icons/snowflake.svg" alt="">Snowflake</li>
+              <li class="project-technology--dbt"><img src="assets/icons/dbt.svg" alt="">dbt</li>
+              <li><img src="assets/icons/power-bi.svg" alt="">Power BI</li>
+            </ul>
+            <div class="project-links">
+              <a href="stock-market-data-streaming.html">Read case study</a>
+              <a href="https://github.com/rmmuthoni/stock-data-streaming-with-kafka-airflow-aws-bucket-snowflake-dbt-and-powerbi" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Weather Data Engineering Pipeline</h3>
+            <p>
+              Schedule weather API extraction with Airflow, normalize incoming
+              records, and load PostgreSQL tables for reporting.
+            </p>
+            <ul class="project-technologies" aria-label="Technologies used">
+              <li><img src="assets/icons/airflow.svg" alt="">Airflow</li>
+              <li><img src="assets/icons/python.svg" alt="">Python</li>
+              <li><img src="assets/icons/docker.svg" alt="">Docker</li>
+              <li><img src="assets/icons/database.svg" alt="">PostgreSQL</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/rmmuthoni/Weather-Data-Pipeline-2" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Loan Default Analysis</h3>
+            <p>
+              Explore borrower segments, credit scores, debt-to-income ratios,
+              and loan purposes to investigate factors associated with default.
+            </p>
+            <ul class="project-technologies" aria-label="Technologies used">
+              <li><img src="assets/icons/python.svg" alt="">Python</li>
+              <li><span>pandas</span></li>
+              <li><span>NumPy</span></li>
+              <li><span>seaborn</span></li>
+              <li><span>matplotlib</span></li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/rmmuthoni/Loan-Default-Analysis" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Solar Generation and Battery Usage</h3>
+            <p>
+              Compare hourly solar generation with electricity demand to
+              estimate grid purchases, excess generation, and battery charge.
+            </p>
+            <ul class="project-technologies" aria-label="Technologies used">
+              <li><img src="assets/icons/python.svg" alt="">Python</li>
+              <li><img src="assets/icons/excel.svg" alt="">Excel</li>
+              <li><span>pandas</span></li>
+              <li><span>NumPy</span></li>
+              <li><span>matplotlib</span></li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/rmmuthoni/Hackathon-Challenge-Analyzing-Solar-Generation-and-Battery-Usage-" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3>Second-Hand Vehicle Price Prediction</h3>
+            <p>
+              Structure vehicle listings and validate attributes such as year,
+              mileage, engine size, and fuel type for price modeling.
+            </p>
+            <ul class="project-technologies" aria-label="Technologies used">
+              <li><img src="assets/icons/python.svg" alt="">Python</li>
+              <li><img src="assets/icons/database.svg" alt="">SQLAlchemy</li>
+              <li><span>Selenium</span></li>
+              <li><span>Pydantic</span></li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/rmmuthoni/Second-Hand-Vehicle-Price-Prediction" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -517,7 +413,7 @@
     <footer class="site-footer section-shell">
       <p>© <span id="current-year">2026</span> Muthoni, Rogers</p>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      <p class="footer-note">Personal portfolio — content placeholders to be updated.</p>
+      <p class="footer-note">Data analytics, business intelligence, and engineering.</p>
     </footer>
   </body>
 </html>

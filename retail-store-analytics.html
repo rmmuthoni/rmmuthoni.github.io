@@ -18,7 +18,7 @@
     >
     <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
+  <body class="paper-grid-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header project-detail-header">
       <nav class="site-nav project-detail-nav" aria-label="Project navigation">
@@ -31,18 +31,10 @@
       <article>
       <section class="project-detail-hero section-shell" aria-labelledby="project-title">
         <div class="project-detail-intro">
-          <figure class="project-detail-cover project-detail-cover--retail">
-            <img
-              src="assets/images/Snowflake%20dbt%20Medallion%20Transformation%20Pipeline.png"
-              alt="Retail data flows from source systems into Snowflake bronze, through dbt silver and gold models, and into Power BI."
-              width="1536"
-              height="576"
-            >
-            <div class="project-detail-cover-copy">
-              <h1 id="project-title">Retail Store Analytics</h1>
-              <p class="project-detail-subtitle">dbt, Snowflake &amp; Power BI</p>
-            </div>
-          </figure>
+          <div class="project-detail-hero-copy">
+            <h1 id="project-title">Retail Store Analytics</h1>
+            <p class="project-detail-subtitle">dbt, Snowflake &amp; Power BI</p>
+          </div>
           <div class="project-byline">
             <img src="assets/images/rogers_photo.jpeg" alt="Muthoni, Rogers" width="56" height="56">
             <p>
@@ -65,6 +57,14 @@
             target="_blank"
             rel="noopener noreferrer"
           ><img src="assets/icons/github.svg" alt="" aria-hidden="true">View project source</a>
+          <nav class="project-detail-section-nav" aria-label="Project sections">
+            <a href="#architecture">Project architecture</a>
+            <a href="#lifecycle">Data lifecycle</a>
+            <a href="#dashboard">Power BI dashboard</a>
+            <a href="#model">Incremental model</a>
+            <a href="#operations">Quality and operations</a>
+            <a href="#prerequisites">Deployment needs</a>
+          </nav>
         </div>
       </section>
 
@@ -81,10 +81,10 @@
         </div>
       </section>
 
-      <section class="project-detail-section project-detail-architecture" aria-labelledby="architecture-title">
+      <section id="architecture" class="project-detail-section project-detail-architecture" aria-labelledby="architecture-title">
         <div class="project-detail-inner">
           <div class="project-detail-copy">
-            <h2 id="architecture-title">Architecture and design</h2>
+            <h2 id="architecture-title">Project architecture</h2>
             <p>
               Source data is loaded before transformation. dbt manages the
               warehouse models and their dependencies; Power BI reads from the
@@ -93,6 +93,16 @@
               definitions so core business logic is not repeated across reports.
             </p>
           </div>
+          <figure class="project-detail-figure project-architecture-figure">
+            <img
+              src="assets/images/Snowflake%20dbt%20Medallion%20Transformation%20Pipeline.png"
+              alt="Retail data flowing from source systems into Snowflake bronze, through dbt silver and gold models, and into Power BI."
+              width="1536"
+              height="576"
+              loading="lazy"
+            >
+            <figcaption>Retail source data modeled through Snowflake bronze, silver, and gold layers.</figcaption>
+          </figure>
           <div class="project-layer-list" aria-label="Warehouse layers">
             <article>
               <h3>Bronze</h3>
@@ -135,7 +145,7 @@
         </div>
       </section>
 
-      <section class="project-detail-section project-detail-lifecycle" aria-labelledby="lifecycle-title">
+      <section id="lifecycle" class="project-detail-section project-detail-lifecycle" aria-labelledby="lifecycle-title">
         <div class="project-detail-inner">
           <div class="project-detail-copy">
             <h2 id="lifecycle-title">Data flow and development lifecycle</h2>
@@ -153,7 +163,7 @@
         </div>
       </section>
 
-      <section class="project-detail-section project-detail-dashboard" aria-labelledby="dashboard-title">
+      <section id="dashboard" class="project-detail-section project-detail-dashboard" aria-labelledby="dashboard-title">
         <div class="project-detail-inner">
           <div class="project-detail-copy">
             <h2 id="dashboard-title">Customer demographics dashboard</h2>
@@ -171,7 +181,7 @@
         </div>
       </section>
 
-      <section class="project-detail-section project-detail-prerequisites" aria-labelledby="prerequisites-title">
+      <section id="prerequisites" class="project-detail-section project-detail-prerequisites" aria-labelledby="prerequisites-title">
         <div class="project-detail-inner">
           <div class="project-detail-copy">
             <h2 id="prerequisites-title">Deployment prerequisites</h2>
@@ -194,7 +204,7 @@
         </div>
       </section>
 
-      <section class="project-detail-section project-detail-model" aria-labelledby="model-title">
+      <section id="model" class="project-detail-section project-detail-model" aria-labelledby="model-title">
         <div class="project-detail-inner project-detail-two-column">
           <div class="project-detail-copy">
             <h2 id="model-title">Incremental customer model</h2>
@@ -213,7 +223,7 @@
 }}</code></pre>
         </div>
       </section>
-      <section class="project-detail-section project-detail-operations" aria-labelledby="operations-title">
+      <section id="operations" class="project-detail-section project-detail-operations" aria-labelledby="operations-title">
         <div class="project-detail-inner">
           <div class="project-detail-copy">
             <h2 id="operations-title">Quality, security, and operations</h2>
